@@ -280,7 +280,7 @@ fn lex_word(word: &str, lexer: &mut Lexer) -> Result<(), String> {
 		"\"" | "“" | "”" | "″" | "in" | "inch" | "inches" => {
 			match read_word(lexer).as_str() {
 				"of" => match read_word(lexer).as_str() {
-					"hg" | "mercury" => Token::unit(InchOfMercury),
+					"hg" | "Hg" | "mercury" => Token::unit(InchOfMercury),
 					other => {
 						lexer.tokens.push(Token::unit(Inch));
 						lexer.tokens.push(Token::TextOperator(Of));
@@ -288,7 +288,9 @@ fn lex_word(word: &str, lexer: &mut Lexer) -> Result<(), String> {
 						return Ok(());
 					}
 				},
-				"hg" if matches!(word, "\"" | "“" | "”" | "″") => Token::unit(InchOfMercury),
+				"hg" | "Hg" if matches!(word, "\"" | "“" | "”" | "″") => {
+					Token::unit(InchOfMercury)
+				}
 				other => {
 					if word.to_ascii_lowercase() == "in" {
 						lexer.tokens.push(Token::LexerKeyword(In));

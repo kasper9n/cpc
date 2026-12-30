@@ -3,6 +3,7 @@
 ## Next
 - Add ampere-hour units
 - Allow using dash for light-seconds and light-years
+- Fix `"Hg` unit only parsing when lowercase
 
 ## 5.0.0 - 2026 Aug 2
 - Default `degree` to angle instead of temperature
