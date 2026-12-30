@@ -571,63 +571,14 @@ fn lex_word(word: &str, lexer: &mut Lexer) -> Result<(), String> {
 		"pwh" => Token::unit(PetawattHour),
 
 		"milliwatt" | "milliwatts" => Token::unit(Milliwatt),
-		"w" | "watts" => Token::unit(Watt),
-		"kw" | "kilowatts" => Token::unit(Kilowatt),
-		"mw" | "megawatts" => Token::unit(Megawatt),
-		"gw" | "gigawatts" => Token::unit(Gigawatt),
-		"tw" | "terawatts" => Token::unit(Terawatt),
-		"pw" | "petawatts" => Token::unit(Petawatt),
+		"w" | "watt" | "watts" => Token::unit(Watt),
+		"kw" | "kilowatt" | "kilowatts" => Token::unit(Kilowatt),
+		"mw" | "megawatt" | "megawatts" => Token::unit(Megawatt),
+		"gw" | "gigawatt" | "gigawatts" => Token::unit(Gigawatt),
+		"tw" | "terawatt" | "terawatts" => Token::unit(Terawatt),
+		"pw" | "petawatt" | "petawatts" => Token::unit(Petawatt),
 		"hp" | "hps" | "horsepower" | "horsepowers" => Token::unit(Horsepower),
 		"mhp" | "hpm" => Token::unit(MetricHorsepower),
-
-		"watt" => match read_word(lexer).as_str() {
-			"hr" | "hrs" | "hour" | "hours" => Token::unit(WattHour),
-			other => {
-				lexer.tokens.push(Token::unit(Watt));
-				lex_word_if_non_empty(other, lexer)?;
-				return Ok(());
-			}
-		},
-		"kilowatt" => match read_word(lexer).as_str() {
-			"hr" | "hrs" | "hour" | "hours" => Token::unit(KilowattHour),
-			other => {
-				lexer.tokens.push(Token::unit(Kilowatt));
-				lex_word_if_non_empty(other, lexer)?;
-				return Ok(());
-			}
-		},
-		"megawatt" => match read_word(lexer).as_str() {
-			"hr" | "hrs" | "hour" | "hours" => Token::unit(MegawattHour),
-			other => {
-				lexer.tokens.push(Token::unit(Megawatt));
-				lex_word_if_non_empty(other, lexer)?;
-				return Ok(());
-			}
-		},
-		"gigawatt" => match read_word(lexer).as_str() {
-			"hr" | "hrs" | "hour" | "hours" => Token::unit(GigawattHour),
-			other => {
-				lexer.tokens.push(Token::unit(Gigawatt));
-				lex_word_if_non_empty(other, lexer)?;
-				return Ok(());
-			}
-		},
-		"terawatt" => match read_word(lexer).as_str() {
-			"hr" | "hrs" | "hour" | "hours" => Token::unit(TerawattHour),
-			other => {
-				lexer.tokens.push(Token::unit(Terawatt));
-				lex_word_if_non_empty(other, lexer)?;
-				return Ok(());
-			}
-		},
-		"petawatt" => match &*read_word(lexer) {
-			"hr" | "hrs" | "hour" | "hours" => Token::unit(PetawattHour),
-			other => {
-				lexer.tokens.push(Token::unit(Petawatt));
-				lex_word_if_non_empty(other, lexer)?;
-				return Ok(());
-			}
-		},
 
 		"ma" | "milliamp" | "milliamps" | "milliampere" | "milliamperes" => {
 			Token::unit(Milliampere)
@@ -2054,7 +2005,7 @@ mod tests {
 		);
 		run_lex(
 			"1 watt hour",
-			vec![numtok!(1), Token::unit(WattHour)],
+			vec![numtok!(1), Token::unit(Watt), Token::unit(Hour)],
 			&strip_operator_spacing,
 			&strip_afterdigit_spacing,
 		);
@@ -2176,7 +2127,7 @@ mod tests {
 		);
 		run_lex(
 			"1 kilowatt hour",
-			vec![numtok!(1), Token::unit(KilowattHour)],
+			vec![numtok!(1), Token::unit(Kilowatt), Token::unit(Hour)],
 			&strip_operator_spacing,
 			&strip_afterdigit_spacing,
 		);
@@ -2342,7 +2293,7 @@ mod tests {
 		);
 		run_lex(
 			"1 megawatt hour",
-			vec![numtok!(1), Token::unit(MegawattHour)],
+			vec![numtok!(1), Token::unit(Megawatt), Token::unit(Hour)],
 			&strip_operator_spacing,
 			&strip_afterdigit_spacing,
 		);
@@ -2514,7 +2465,7 @@ mod tests {
 		);
 		run_lex(
 			"1 gigawatt hour",
-			vec![numtok!(1), Token::unit(GigawattHour)],
+			vec![numtok!(1), Token::unit(Gigawatt), Token::unit(Hour)],
 			&strip_operator_spacing,
 			&strip_afterdigit_spacing,
 		);
