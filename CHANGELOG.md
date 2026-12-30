@@ -1,5 +1,8 @@
 # Changelog
 
+## Next
+- Allow using dash for light-seconds and light-years
+
 ## 5.0.0 - 2026 Aug 2
 - Default `degree` to angle instead of temperature
 

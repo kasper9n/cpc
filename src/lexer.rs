@@ -309,8 +309,9 @@ fn lex_word(word: &str, lexer: &mut Lexer) -> Result<(), String> {
 			"mile" | "miles" => Token::unit(NauticalMile),
 			string => return Err(format!("Invalid string: {}", string)),
 		},
-		"ly" | "lightyear" | "lightyears" => Token::unit(LightYear),
-		"lightsec" | "lightsecs" | "lightsecond" | "lightseconds" => Token::unit(LightSecond),
+		"ly" | "lightyear" | "light-year" | "lightyears" | "light-years" => Token::unit(LightYear),
+		"lightsec" | "light-sec" | "lightsecs" | "light-secs" | "lightsecond" | "light-second"
+		| "lightseconds" | "light-seconds" => Token::unit(LightSecond),
 		"light" => match read_word(lexer).as_str() {
 			"yr" | "yrs" | "year" | "years" => Token::unit(LightYear),
 			"sec" | "secs" | "second" | "seconds" => Token::unit(LightSecond),
