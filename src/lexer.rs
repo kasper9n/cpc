@@ -636,6 +636,9 @@ fn lex_word(word: &str, lexer: &mut Lexer) -> Result<(), String> {
 		"ka" | "kiloamp" | "kiloamps" | "kiloampere" | "kiloamperes" => Token::unit(Kiloampere),
 		"bi" | "biot" | "biots" | "aba" | "abampere" | "abamperes" => Token::unit(Abampere),
 
+		"mah" | "milliamp-hour" | "milliampere-hour" => Token::unit(MilliampereHour),
+		"ah" | "amp-hour" | "ampere-hour" => Token::unit(AmpereHour),
+
 		"mΩ" | "mΩ" | "milliohm" | "milliohms" => Token::unit(Milliohm),
 		"Ω" | "Ω" | "ohm" | "ohms" => Token::unit(Ohm),
 		"kΩ" | "kΩ" | "kiloohm" | "kiloohms" => Token::unit(Kiloohm),

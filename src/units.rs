@@ -32,6 +32,8 @@ pub enum UnitType {
 	Power,
 	/// A unit of electrical current, for example [`Ampere`]
 	ElectricCurrent,
+	/// A unit of electrical charge, for example [`AmpereHour`]
+	ElectricCharge,
 	/// A unit of electric resistance, for example [`Ohm`]
 	Resistance,
 	/// A unit of voltage, for example [`Volt`]
@@ -67,6 +69,7 @@ impl UnitType {
 			Energy => vec![(Meter, 2), (Kilogram, 1), (Second, -2)],
 			Power => vec![(Meter, 2), (Kilogram, 1), (Second, -3)],
 			ElectricCurrent => vec![(Ampere, 1)],
+			ElectricCharge => vec![(Second, 1), (Ampere, 1)],
 			Resistance => vec![(Meter, 2), (Kilogram, 1), (Second, -3), (Ampere, -2)],
 			Voltage => vec![(Meter, 2), (Kilogram, 1), (Second, -3), (Ampere, -1)],
 			Force => vec![(Meter, 1), (Kilogram, 1), (Second, -2)],
@@ -429,6 +432,9 @@ create_units!(
 	Ampere:                       (ElectricCurrent, d!(1), "ampere", "amperes"),
 	Kiloampere:                   (ElectricCurrent, d!(1000), "kiloampere", "kiloamperes"),
 	Abampere:                     (ElectricCurrent, d!(10), "abampere", "abamperes"),
+
+	MilliampereHour:              (ElectricCharge, d!(3.6), "milliampere-hour", "milliampere-hours"),
+	AmpereHour:                   (ElectricCharge, d!(3600), "ampere-hour", "ampere-hours"),
 
 	Milliohm:                     (Resistance, d!(0.001), "milliohm", "milliohms"),
 	Ohm:                          (Resistance, d!(1), "ohm", "ohms"),
@@ -1450,6 +1456,8 @@ mod tests {
 		assert_float_eq!(convert_test(1000.0, Milliampere, Ampere), 1.0);
 		assert_float_eq!(convert_test(1000.0, Ampere, Kiloampere), 1.0);
 		assert_float_eq!(convert_test(10.0, Ampere, Abampere), 1.0);
+
+		assert_float_eq!(convert_test(1000.0, MilliampereHour, AmpereHour), 1.0);
 
 		assert_float_eq!(convert_test(1000.0, Milliohm, Ohm), 1.0);
 		assert_float_eq!(convert_test(1000.0, Ohm, Kiloohm), 1.0);
