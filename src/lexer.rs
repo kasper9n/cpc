@@ -292,7 +292,9 @@ fn lex_word(word: &str, lexer: &mut Lexer) -> Result<(), String> {
 					Token::unit(InchOfMercury)
 				}
 				other => {
-					if word.to_ascii_lowercase() == "in" {
+					if word.to_ascii_lowercase() == "in"
+						&& !matches!(lexer.tokens.last(), Some(Token::Number(_)))
+					{
 						lexer.tokens.push(Token::LexerKeyword(In));
 					} else {
 						lexer.tokens.push(Token::unit(Inch));
@@ -861,6 +863,18 @@ pub fn lex(input: &str, remove_trailing_operator: bool) -> Result<Vec<Token>, St
 						// everything else should be modulo, for example if the % is
 						// before a number, function or constants
 						tokens[token_index] = Token::Operator(Modulo);
+					}
+				}
+			}
+			Token::LexerKeyword(In) => {
+				match tokens.get(token_index + 1) {
+					Some(Token::Unit(_)) => {
+						// "in" should be To
+						tokens[token_index] = Token::TextOperator(To);
+					}
+					_ => {
+						// otherwise, Inch
+						tokens[token_index] = Token::unit(Inch);
 					}
 				}
 			}

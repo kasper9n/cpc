@@ -505,5 +505,7 @@ mod tests {
 		results_eq("0 C to K", "273.15 K");
 		results_eq("8 megabytes per second * 1 minute", "480mb");
 		results_eq("8 megaFLOP per second * 1 minute", "480megaFLOP");
+		results_eq("10 in to cm", "25.4 cm");
+		results_eq("10 in in cm", "25.4 cm");
 	}
 }
