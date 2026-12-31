@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 5.1.0 - 2026 Dec 30
 - Add ampere-hour units
 - Allow using dash for light-seconds and light-years
 - Fix parsing of `in to cm`
